@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotion Gaan | Facial Expression Music Player</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  </head>
+  <body>
+    <div class="app-bg" id="app-bg"></div>
+    <div class="glass-container">
+      <header>
+        <h1 class="gradient-text">Emotion Gaan</h1>
+        <p>Let your expressions control the music</p>
+      </header>
+
+      <main>
+        <section class="camera-section">
+          <div class="video-wrapper">
+            <video id="webcam" autoplay muted playsinline></video>
+            <canvas id="overlay-canvas"></canvas>
+            <div id="loader" class="loader">
+              <div class="spinner"></div>
+              <p>Waking up AI Models...</p>
+            </div>
+          </div>
+          <button id="start-btn" class="primary-btn">Start Camera</button>
+        </section>
+
+        <section class="info-section">
+          <div class="card current-mood-card">
+            <h3>Current Mood</h3>
+            <div id="emotion-label" class="emotion-label">Neutral</div>
+            <div class="confidence-bar">
+              <div id="confidence-fill" class="confidence-fill"></div>
+            </div>
+          </div>
+
+          <div class="card player-card">
+            <h3>Now Playing</h3>
+            <div class="now-playing-info">
+              <div class="visualizer" id="visualizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+              <div id="track-name" class="track-name">Waiting...</div>
+            </div>
+            <audio id="audio-player" controls preload="auto"></audio>
+            <p class="genre-info" id="genre-info">Genre mapping based on expression</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
